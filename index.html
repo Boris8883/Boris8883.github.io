@@ -1,67 +1,417 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Flores Amarillas &lt;3</title>
-    <link rel="stylesheet" href="Css/style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inclusive+Sans:ital@1&display=swap" rel="stylesheet">
-    <!--
-        Codigo By: MartL7
-    -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8eee2" />
+  <meta name="description" content="Una carta hecha con mucho cariño, recuerdos y nuestra canción." />
+  <title>Una carta para ti ♡</title>
+  <style>
+    :root {
+      --cream: #fbf5ec;
+      --paper: #fffaf2;
+      --peach: #f3dfcf;
+      --rose: #d99d86;
+      --terracotta: #a95f49;
+      --brown: #594236;
+      --muted: #8b7467;
+      --gold: #bd965a;
+      --gold-light: #e5c995;
+      --shadow: 0 22px 60px rgba(100, 65, 43, .13);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--brown);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(223, 185, 145, .22), transparent 26rem),
+        radial-gradient(circle at 88% 78%, rgba(217, 157, 134, .17), transparent 28rem),
+        var(--cream);
+    }
+    button { font: inherit; }
+
+    .intro-screen {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 32px 18px;
+      overflow: hidden;
+      position: relative;
+      transition: opacity .8s ease, visibility .8s ease;
+    }
+    .intro-screen::before, .intro-screen::after {
+      content: "✦";
+      position: absolute;
+      color: rgba(189, 150, 90, .45);
+      font-size: 23px;
+      animation: float 5s ease-in-out infinite;
+    }
+    .intro-screen::before { top: 16%; left: 17%; }
+    .intro-screen::after { right: 17%; bottom: 18%; animation-delay: 1.5s; }
+    .intro-screen.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; position: absolute; inset: 0; }
+    .intro-content { width: min(100%, 520px); text-align: center; position: relative; z-index: 1; }
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: .22em;
+      font: 11px/1.5 Arial, sans-serif;
+    }
+    .intro-title { font-size: clamp(28px, 6vw, 42px); font-weight: 400; line-height: 1.2; margin: 0 0 12px; }
+    .intro-copy { color: var(--muted); font-size: 16px; line-height: 1.7; margin: 0 auto 30px; max-width: 360px; }
+
+    .envelope-button {
+      width: min(82vw, 330px);
+      height: 218px;
+      border: 0;
+      padding: 0;
+      margin: 0 auto;
+      display: block;
+      position: relative;
+      background: transparent;
+      cursor: pointer;
+      filter: drop-shadow(0 20px 20px rgba(104, 70, 47, .18));
+      -webkit-tap-highlight-color: transparent;
+    }
+    .envelope {
+      position: absolute;
+      inset: 24px 0 0;
+      border-radius: 7px 7px 12px 12px;
+      background: linear-gradient(145deg, #e9c9a7, #d8aa83);
+      overflow: visible;
+    }
+    .envelope::before, .envelope::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit;
+    }
+    .envelope::before {
+      background: linear-gradient(32deg, transparent 49.5%, rgba(255,255,255,.24) 50%, transparent 50.6%),
+                  linear-gradient(148deg, transparent 49.5%, rgba(255,255,255,.18) 50%, transparent 50.6%);
+      z-index: 3;
+    }
+    .envelope::after {
+      background: linear-gradient(145deg, #dcae88, #c9916b);
+      clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+      z-index: 2;
+    }
+    .envelope-flap {
+      position: absolute;
+      inset: 0 0 auto;
+      height: 62%;
+      background: linear-gradient(145deg, #f0d6b9, #dfb894);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform .85s cubic-bezier(.2,.7,.2,1), z-index .1s .35s;
+      z-index: 5;
+    }
+    .envelope-letter {
+      position: absolute;
+      left: 9%; right: 9%; bottom: 8px;
+      height: 82%;
+      border-radius: 4px;
+      background: linear-gradient(#fffdf8, #f7eee2);
+      box-shadow: 0 3px 8px rgba(93, 62, 43, .12);
+      display: grid;
+      place-items: start center;
+      padding-top: 28px;
+      color: var(--terracotta);
+      font-size: 25px;
+      transition: transform .9s .25s cubic-bezier(.2,.7,.2,1);
+      z-index: 1;
+    }
+    .seal {
+      position: absolute;
+      width: 48px; height: 48px;
+      left: 50%; top: 48%; transform: translate(-50%, -50%);
+      display: grid; place-items: center;
+      border-radius: 50%;
+      color: #fff3e8;
+      background: radial-gradient(circle at 35% 30%, #d99b84, #a95f49 75%);
+      box-shadow: 0 3px 9px rgba(111, 61, 43, .23), inset 0 1px 2px rgba(255,255,255,.35);
+      font-size: 22px;
+      z-index: 6;
+      transition: opacity .3s ease, transform .3s ease;
+    }
+    .envelope-button:hover .envelope { transform: translateY(-4px); }
+    .envelope { transition: transform .3s ease; }
+    .envelope-button:focus-visible { outline: 2px solid var(--gold); outline-offset: 10px; border-radius: 8px; }
+    .envelope-button.opened .envelope-flap { transform: rotateX(180deg); z-index: 0; }
+    .envelope-button.opened .envelope-letter { transform: translateY(-105px); }
+    .envelope-button.opened .seal { opacity: 0; transform: translate(-50%, -50%) scale(.5); }
+    .open-hint { margin: 21px 0 0; color: var(--muted); font: 12px Arial, sans-serif; letter-spacing: .08em; }
+
+    .site { display: none; opacity: 0; transition: opacity 1s ease; }
+    .site.visible { display: block; }
+    .site.ready { opacity: 1; }
+    .topbar { max-width: 1040px; margin: auto; padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { color: var(--terracotta); letter-spacing: .08em; font-size: 14px; }
+    .music-button {
+      border: 1px solid rgba(189,150,90,.55); border-radius: 99px; padding: 10px 15px;
+      color: var(--brown); background: rgba(255,250,242,.7); cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px; font: 12px Arial, sans-serif;
+      transition: background .2s, transform .2s;
+    }
+    .music-button:hover { background: #fff; transform: translateY(-1px); }
+    .music-button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .music-note { color: var(--gold); font-size: 15px; }
+    .music-status { max-width: 1040px; margin: -10px auto 0; padding: 0 24px; text-align: right; min-height: 15px; color: var(--muted); font: 11px Arial, sans-serif; }
+    .music-section { width: min(100% - 36px, 760px); margin: 8px auto 52px; padding: 22px; display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; border: 1px solid rgba(189,150,90,.25); border-radius: 12px; background: rgba(255,250,242,.72); box-shadow: 0 10px 30px rgba(100,65,43,.07); }
+    .music-copy { flex: 1 1 180px; min-width: 160px; text-align: center; }
+    .music-copy h2 { margin: 0 0 8px; color: var(--terracotta); font-size: 25px; font-weight: 400; }
+    .music-copy p { margin: 0; color: var(--muted); font: 12px/1.7 Arial, sans-serif; }
+    .audio-player { display: block; width: min(100%, 340px); height: 48px; border-radius: 99px; accent-color: var(--terracotta); }
+
+    .hero { padding: 72px 22px 54px; text-align: center; position: relative; }
+    .hero::after { content: "♡"; display: block; margin-top: 23px; color: var(--gold); font-size: 27px; }
+    .hero h1 { max-width: 760px; margin: 0 auto 18px; font-weight: 400; font-size: clamp(38px, 7vw, 66px); line-height: 1.08; }
+    .hero p { max-width: 510px; margin: 0 auto; color: var(--muted); font-size: 17px; line-height: 1.8; }
+    .gold-line { width: 54px; height: 1px; margin: 30px auto; background: var(--gold); }
+
+    .content { width: min(100% - 36px, 850px); margin: 0 auto 90px; }
+    .paper-card {
+      background: rgba(255, 250, 242, .9);
+      border: 1px solid rgba(189, 150, 90, .24);
+      border-radius: 5px;
+      box-shadow: var(--shadow);
+      padding: clamp(27px, 6vw, 58px);
+      position: relative;
+    }
+    .paper-card::before { content: ""; position: absolute; inset: 9px; border: 1px solid rgba(189,150,90,.16); pointer-events: none; }
+    .section-label { text-align: center; color: var(--gold); text-transform: uppercase; letter-spacing: .2em; font: 10px Arial, sans-serif; margin: 0 0 18px; }
+    .paper-card h2, .gallery-heading, .final-card h2 { font-weight: 400; text-align: center; font-size: clamp(27px, 4vw, 36px); margin: 0 0 25px; }
+    .letter-text { max-width: 650px; margin: auto; font-size: 17px; line-height: 2; color: #665044; }
+    .letter-text p { margin: 0 0 19px; }
+    .letter-text p:last-child { margin-bottom: 0; }
+    .signature { text-align: right; color: var(--terracotta); font-style: italic; font-size: 22px; margin: 28px 0 0; }
+
+    .gallery-section { padding: 78px 0 20px; }
+    .gallery-heading { margin-bottom: 10px; }
+    .gallery-subtitle { text-align: center; color: var(--muted); font-size: 15px; margin: 0 0 30px; }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .photo-card { background: #fffaf3; padding: 10px 10px 17px; box-shadow: 0 9px 25px rgba(100,65,43,.10); transform: rotate(-1.2deg); transition: transform .25s ease; }
+    .photo-card:nth-child(2) { transform: rotate(1.5deg); margin-top: 17px; }
+    .photo-card:nth-child(3) { transform: rotate(-.4deg); }
+    .photo-card:hover { transform: translateY(-5px) rotate(0); }
+    .photo-frame { aspect-ratio: 3 / 4; height: auto; background: linear-gradient(135deg, #f2e4d5, #e6cdb7); overflow: hidden; position: relative; display: grid; place-items: center; }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+    .photo-card:first-child .photo-frame img { object-position: center 58%; }
+    .photo-frame.is-empty::after { content: "♡"; position: absolute; color: rgba(169,95,73,.55); font-size: 39px; }
+    .photo-frame.is-empty::before { content: "Tu foto aquí"; position: absolute; z-index: 1; top: calc(50% + 30px); color: #8d6d5e; font: 11px Arial, sans-serif; letter-spacing: .08em; }
+    .photo-caption { text-align: center; color: #85695b; font-size: 13px; margin: 13px 4px 0; font-style: italic; }
+
+    .final-card { margin-top: 76px; text-align: center; background: linear-gradient(145deg, rgba(255,250,242,.96), rgba(245,228,211,.85)); }
+    .final-card p { max-width: 570px; margin: 0 auto; color: #6f5749; font-size: 17px; line-height: 1.9; }
+    .final-heart { color: var(--terracotta); font-size: 31px; margin-top: 22px; }
+    footer { text-align: center; padding: 0 20px 38px; color: #a28b7b; font: 11px Arial, sans-serif; letter-spacing: .08em; }
+
+    @keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-12px) rotate(12deg); } }
+    @media (max-width: 650px) {
+      .topbar { padding: 18px 18px; }
+      .brand { font-size: 12px; }
+      .music-button { padding: 9px 11px; }
+      .hero { padding: 55px 22px 38px; }
+      .gallery { grid-template-columns: 1fr; gap: 18px; max-width: 330px; margin: auto; }
+      .photo-card, .photo-card:nth-child(2), .photo-card:nth-child(3) { margin: 0; transform: none; }
+      .photo-frame { aspect-ratio: 3 / 4; }
+      .music-section { margin-top: 0; padding: 18px; gap: 16px; }
+      .audio-player { width: 100%; max-width: 340px; }
+      .music-status { text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
-
-    <div class="Contenedor-Binicio">
-        <button class="Button" id="BVer"> Haz click aquí </button>
+  <section class="intro-screen" id="introScreen" aria-label="Abrir la carta">
+    <div class="intro-content">
+      <p class="eyebrow">Una pequeña sorpresa</p>
+      <h1 class="intro-title">Hay algo que quiero decirte...</h1>
+      <p class="intro-copy">Preparé este pequeño rincón pensando en ti. Ábrelo cuando quieras leerlo con calma.</p>
+      <button class="envelope-button" id="openEnvelope" type="button" aria-label="Abrir el sobre">
+        <span class="envelope">
+          <span class="envelope-letter">Para ti ♡</span>
+          <span class="envelope-flap"></span>
+          <span class="seal">♡</span>
+        </span>
+      </button>
+      <p class="open-hint">TOCA EL SOBRE PARA ABRIRLO</p>
     </div>
+  </section>
 
-    <div class="Con-Emergente">
-        <div id="resultado" class="cua">
-            <p id="res">
-                Hola, antes de iniciar, solo quiero recordarte que eres 
-                muy especial para mí y gracias por todo. Feliz San Valentin Amorcito &lt;3
-            </p>    
-            <button id="BotonCerrar" class="Button">Cerrar</button>
+  <main class="site" id="site" aria-hidden="true">
+    <nav class="topbar">
+      <div class="brand">♡ UNA CARTA PARA TI</div>
+      <button class="music-button" id="musicButton" type="button" aria-label="Ir al reproductor de música">
+        <span class="music-note">♫</span><span>Ver nuestra canción</span>
+      </button>
+    </nav>
+    <p class="music-status" id="musicStatus" aria-live="polite">Tu canción comenzará desde el minuto 1:08 cuando abras el sobre.</p>
+
+    <header class="hero">
+      <p class="eyebrow">Con cariño, para ti</p>
+      <h1>Hay cosas que merecen decirse con el corazón.</h1>
+      <p>Y hoy quiero tomarme un momento para escribirte algunas de ellas.</p>
+      <div class="gold-line"></div>
+    </header>
+
+    <section class="music-section" id="musicSection" aria-label="Nuestra canción">
+      <div class="music-copy">
+        <p class="section-label">La canción que elegiste</p>
+        <h2>Nuestra canción ♫</h2>
+        <p>Un pequeño acompañamiento para leer esta carta.<br />Comienza desde el minuto 1:08.</p>
+      </div>
+      <audio
+        class="audio-player"
+        id="songPlayer"
+        controls
+        preload="auto"
+        aria-label="Reproductor de nuestra canción">
+        <source src="assets/mi-cancion.mp3" type="audio/mpeg" />
+        Tu navegador no puede reproducir este archivo de audio.
+      </audio>
+    </section>
+
+    <div class="content">
+      <section class="paper-card" aria-labelledby="letterTitle">
+        <p class="section-label">Unas palabras sinceras</p>
+        <h2 id="letterTitle">Quiero hablarte desde el corazón</h2>
+        <div class="letter-text">
+          <p>Sé que estamos lejos ahorita, no dejo de contar los minutos para poder volver a verte. Me gustaría decirte que estar lejos de ti ha sido muy difícil y varios días pfff, ni hablar.</p>
+
+          <p>Sé que hay muchas cosas que platicar y lo que nos digamos va a ser para cambiar nuestro presente, por mi parte las cosas que quiero hacer para el futuro inmediato son bastantes y no voy a poder lograrlo si tú no estás conmigo.</p>
+
+          <p>No es un secreto, porque he sido bastante abierto con eso: la idea de perder al amor de mi vida: TÚ. Y que nuestro presente empieza a ser insostenible, pero quiero que eso cambie por parte de ambos.</p>
+
+          <p>La sola idea de que sientas la tristeza que estás sintiendo y todo lo que está conllevando, me vuelve loco. Ya son pocos los días que me faltan por verte y lo primero que me gustaría hacer es ya no soltarte. No soltarte y que podamos hacer de nuestro 2027 y, si Dios nos permite, una vida.</p>
         </div>
-    </div>
+        <p class="signature">Con todo mi cariño,<br />Jorge Ivan Rangel Gomez. ♡</p>
+      </section>
 
-    <div class="Con-2">
-        <h1 id="Titulo"> Elije una Opcion </h1>
-        <div class="Con">
-            <button class="Button" id="B1"> 1 Flor </button>
-            <button class="Button" id="B12"> 12 Flores :) </button>
+      <section class="gallery-section" aria-labelledby="galleryTitle">
+        <p class="section-label">Pequeños grandes momentos</p>
+        <h2 class="gallery-heading" id="galleryTitle">Un pedacito de nuestra historia</h2>
+        <p class="gallery-subtitle">Porque hay recuerdos que siempre voy a guardar cerquita del corazón.</p>
+        <div class="gallery">
+          <figure class="photo-card">
+            <div class="photo-frame"><img src="assets/IMG_7926.png" alt="Un abrazo bajo un arco de árboles" loading="lazy" /></div>
+            <figcaption class="photo-caption">Porque eres mi mundo</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <div class="photo-frame"><img src="assets/IMG_7949.png" alt="Un beso juntos al atardecer" loading="lazy" /></div>
+            <figcaption class="photo-caption">Un momento que siempre guardaré</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <div class="photo-frame"><img src="assets/IMG_8189.png" alt="Una fotografía juntos frente a un castillo" loading="lazy" /></div>
+            <figcaption class="photo-caption">Y más recuerdos que llevo conmigo</figcaption>
+          </figure>
         </div>
+      </section>
+
+      <section class="paper-card final-card">
+        <p class="section-label">Y una última cosita...</p>
+        <h2>Mi deseo para nosotros</h2>
+        <p>No espero que esta pequeña cartita arregle todos nuestros problemas. Lo que yo quiero lograr con esto es confesarte que te extraño bastante y comunicarte que estando lejos yo siempre estoy pensando en ti.</p>
+        <p>Sin duda este inicio de año va a ser, sin sonar cliché, feo, pero la última vez que pasa. Te amo, mucho, en serio no borres ese sentimiento que hemos cultivado durante 4 hermosos años.</p>
+        <div class="final-heart">♡</div>
+      </section>
     </div>
+    <footer>HECHO CON MUCHO CARIÑO · ♡</footer>
+  </main>
 
-    <main class="Contenedor">
-        <canvas id="Flor" class="Flor" width="800" height="600"></canvas>
-        <div class="Texto">
-            <div>
-                <img height="150px" width="150" src="img/1.jpg"> 
-                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                <img height="150px" width="150" src="img/2.jpg">
-            </div>
-            
-            <h2 id="Text">Para mi amorcito. La niña más hermosa de todas</h2>
-            <div>
-                <img height="150px" width="150" src="img/3.jpg"> 
-                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                <img height="150px" width="150" src="img/4.jpg"> 
- 
-            </div>
+  <script>
+    const openEnvelope = document.getElementById('openEnvelope');
+    const introScreen = document.getElementById('introScreen');
+    const site = document.getElementById('site');
+    const songPlayer = document.getElementById('songPlayer');
+    const musicButton = document.getElementById('musicButton');
+    const musicSection = document.getElementById('musicSection');
+    const musicStatus = document.getElementById('musicStatus');
 
-        </div>
-       
-    </main>
+    const SONG_START_SECONDS = 68;
+    let songStarted = false;
+    let seekApplied = false;
 
-    <div>
-        <button id="BotonCerrar" class="Button">Cerrar</button>
-    </div>
+    function updateMusicButton() {
+      const playing = !songPlayer.paused;
+      musicButton.querySelector('span:last-child').textContent =
+        playing ? 'Pausar nuestra canción' : 'Reproducir nuestra canción';
+      musicButton.setAttribute(
+        'aria-label',
+        playing ? 'Pausar nuestra canción' : 'Reproducir nuestra canción'
+      );
+    }
 
-    <script src="Js/app.js"></script>
-    <script src="Js/Dis.js"></script>
+    function seekToOpeningPoint() {
+      if (seekApplied || songPlayer.readyState < 1) return;
+      try {
+        songPlayer.currentTime = SONG_START_SECONDS;
+        seekApplied = true;
+      } catch (error) {
+        musicStatus.textContent = 'No se pudo adelantar la canción automáticamente. Puedes moverla al minuto 1:08 con los controles.';
+      }
+    }
+
+    function startSongFromOpening() {
+      if (songStarted) return;
+      songStarted = true;
+
+      // Espera a conocer la duración/metadata si el archivo aún está cargando.
+      songPlayer.addEventListener('loadedmetadata', seekToOpeningPoint, { once: true });
+      seekToOpeningPoint();
+
+      // La llamada ocurre como respuesta directa al clic de abrir el sobre.
+      const playback = songPlayer.play();
+      if (playback && typeof playback.then === 'function') {
+        playback.then(() => {
+          musicStatus.textContent = 'Nuestra canción está sonando desde el minuto 1:08.';
+          updateMusicButton();
+        }).catch(() => {
+          musicStatus.textContent = 'Toca reproducir en el control de audio para escuchar nuestra canción desde el minuto 1:08.';
+          updateMusicButton();
+        });
+      }
+    }
+
+    musicButton.addEventListener('click', () => {
+      musicSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (songPlayer.paused) {
+        if (!songStarted) {
+          startSongFromOpening();
+        } else {
+          songPlayer.play().catch(() => {
+            musicStatus.textContent = 'Toca reproducir en el control de audio para continuar escuchando.';
+          });
+        }
+      } else {
+        songPlayer.pause();
+      }
+    });
+
+    songPlayer.addEventListener('play', updateMusicButton);
+    songPlayer.addEventListener('pause', updateMusicButton);
+    songPlayer.addEventListener('ended', () => {
+      musicStatus.textContent = 'La canción terminó. Puedes volver a reproducirla cuando quieras.';
+      updateMusicButton();
+    });
+
+    openEnvelope.addEventListener('click', () => {
+      if (openEnvelope.classList.contains('opened')) return;
+      openEnvelope.classList.add('opened');
+      openEnvelope.disabled = true;
+
+      startSongFromOpening();
+
+      site.classList.add('visible');
+      site.setAttribute('aria-hidden', 'false');
+
+      window.setTimeout(() => {
+        introScreen.classList.add('is-hidden');
+        window.setTimeout(() => site.classList.add('ready'), 40);
+      }, 1050);
+    });
+  </script>
 </body>
 </html>
